@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <title>NIKE</title>
+</head>
+<body>
+  <div class="hero">
+    <!-- Navbar -->
+    <div class="navbar">
+      <img src="images/logo.PNG" class="logo" />
+      <ul>
+        <li>Home</li>
+        <li>Contact</li>
+        <li>Products</li>
+        <li>Store</li>
+      </ul>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="side-bar">
+      <img src="images/menu.png" class="menu" id="menuToggle" />
+      <div class="social-links">
+        <a href="#"><img src="images/fb.png" alt="" /></a>
+        <a href="#"><img src="images/tw.png" alt="" /></a>
+        <a href="#"><img src="images/ig.png" alt="" /></a>
+      </div>
+      <div class="useful-links">
+        <img src="images/share.png" alt="" />
+        <img src="images/info.png" alt="" />
+      </div>
+    </div>
+
+    <!-- Decorative Bubbles -->
+    <div class="bubbles">
+      <img src="images/bubble.png" />
+      <img src="images/bubble.png" />
+      <img src="images/bubble.png" />
+      <img src="images/bubble.png" />
+      <img src="images/bubble.png" />
+      <img src="images/bubble.png" />
+      <img src="images/bubble.png" />
+    </div>
+
+    <!-- Gallery -->
+    <div class="gallery-container">
+      <div class="image-grid">
+        <!-- Grid Items -->
+        <!-- Repeat this block for each product -->
+        <!-- Example shown below -->
+        <div class="grid-item" data-price="₦45,000" data-color="Red, Black" data-sizes="42, 43, 44">
+          <img src="images/nike1.JPG" alt="Nike 1" />
+          
+        </div>
+        <!-- Add other grid items here as shown earlier -->
+         <div class="grid-item" data-price="₦60,000" data-color="Green, White" data-sizes="42, 43, 44">
+          <img src="images/nike2.JPG" alt="Nike 2" />
+        </div>
+        <div class="grid-item" data-price="₦71,000" data-color="Blue, White" data-sizes="42, 43, 44">
+          <img src="images/nike3.JPG" alt="Nike 3" />
+          
+        </div>
+        <div class="grid-item" data-price="₦50,000" data-color="Red, White" data-sizes="42, 43, 44">
+          <img src="images/nike4.JPG" alt="Nike 4" />
+         
+        </div>
+        <div class="grid-item" data-price="₦65,000" data-color="Red, Black" data-sizes="42, 43, 44">
+          <img src="images/nike5.JPG" alt="Nike 5" />
+
+        </div>
+        <div class="grid-item" data-price="₦45,000" data-color="White, Blue" data-sizes="42, 43, 44">
+          <img src="images/nike6.JPG" alt="Nike 6" />
+          
+        </div>
+        <div class="grid-item" data-price="₦35,000" data-color="White" data-sizes="42, 43, 44">
+          <img src="images/nike7.JPG" alt="Nike 7" />
+          
+        </div>
+      </div>
+
+      <!-- Mobile Controls -->
+      <div class="mobile-controls">
+        <button id="prevBtn">← Prev</button>
+        <button id="nextBtn">Next →</button>
+      </div>
+
+      <!-- Details Box -->
+      <div class="details-box">
+        <h3>Details</h3>
+        <p id="price">Price: </p>
+        <p id="color">Color: </p>
+        <p id="sizes">Sizes: </p>
+      </div>
+    </div>
+
+    <!-- Mobile Navbar -->
+    <div class="mobile-navbar" id="mobileNavbar">
+      <ul>
+        <li>Home</li>
+        <li>Contact</li>
+        <li>Products</li>
+        <li>Store</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    const gridItems = document.querySelectorAll('.grid-item');
+    const price = document.getElementById('price');
+    const color = document.getElementById('color');
+    const sizes = document.getElementById('sizes');
+    const hero = document.querySelector('.hero');
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNavbar = document.getElementById('mobileNavbar');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const mobileControls = document.querySelector('.mobile-controls');
+
+    let currentIndex = 0;
+    let interval;
+
+    function updateView(index) {
+      const isMobile = window.innerWidth <= 768;
+
+      gridItems.forEach((item, i) => {
+        item.classList.remove('active', 'mobile-hidden');
+        item.style.display = 'block';
+      });
+
+      if (isMobile) {
+        gridItems.forEach((item, i) => {
+          if (i !== index) {
+            item.classList.add('mobile-hidden');
+          } else {
+            item.classList.add('active');
+          }
+        });
+
+        const currentItem = gridItems[index];
+        const imgSrc = currentItem.querySelector('img').src;
+        hero.style.backgroundImage = `url(${imgSrc})`;
+        price.textContent = `Price: ${currentItem.dataset.price}`;
+        color.textContent = `Color: ${currentItem.dataset.color}`;
+        sizes.textContent = `Sizes: ${currentItem.dataset.sizes}`;
+
+        mobileControls.style.display = 'flex';
+      } else {
+        mobileControls.style.display = 'none';
+      }
+    }
+
+    function cycleNext() {
+      currentIndex = (currentIndex + 1) % gridItems.length;
+      updateView(currentIndex);
+    }
+
+    function cyclePrev() {
+      currentIndex = (currentIndex - 1 + gridItems.length) % gridItems.length;
+      updateView(currentIndex);
+    }
+
+    function startAutoCycle() {
+      interval = setInterval(cycleNext, 15000);
+    }
+
+    function stopAutoCycle() {
+      clearInterval(interval);
+    }
+
+    nextBtn.addEventListener('click', () => {
+      stopAutoCycle();
+      cycleNext();
+      startAutoCycle();
+    });
+
+    prevBtn.addEventListener('click', () => {
+      stopAutoCycle();
+      cyclePrev();
+      startAutoCycle();
+    });
+
+    menuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      mobileNavbar.classList.toggle('active');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!mobileNavbar.contains(e.target) && !menuToggle.contains(e.target)) {
+        mobileNavbar.classList.remove('active');
+      }
+    });
+
+    window.addEventListener('resize', () => updateView(currentIndex));
+
+    // Hover effect for desktop
+    gridItems.forEach(item => {
+      item.addEventListener('mouseenter', () => {
+        const imgSrc = item.querySelector('img').src;
+        hero.style.backgroundImage = `url(${imgSrc})`;
+
+        price.textContent = `Price: ${item.dataset.price}`;
+        color.textContent = `Color: ${item.dataset.color}`;
+        sizes.textContent = `Sizes: ${item.dataset.sizes}`;
+      });
+
+      item.addEventListener('mouseleave', () => {
+        hero.style.backgroundImage = 'url(images/background.png)';
+        price.textContent = 'Price: ';
+        color.textContent = 'Color: ';
+        sizes.textContent = 'Sizes: ';
+      });
+    });
+
+    // Initial setup
+    updateView(currentIndex);
+    startAutoCycle();
+  </script>
+</body>
+</html>
